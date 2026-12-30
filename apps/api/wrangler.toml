@@ -18,9 +18,9 @@ tag = "v1"
 new_sqlite_classes = ["ShopSyncRoom"]
 
 [vars]
-APP_ENV = "development"
-PUBLIC_APP_URL = "http://localhost:5173"
-ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,capacitor://localhost,http://localhost,tauri://localhost,http://tauri.localhost"
+APP_ENV = "production"
+PUBLIC_APP_URL = "https://autodetailing-crm.pages.dev"
+ALLOWED_ORIGINS = "https://autodetailing-crm.pages.dev,http://localhost:5173,http://127.0.0.1:5173,capacitor://localhost,http://localhost,tauri://localhost,http://tauri.localhost"
 
 [triggers]
 crons = ["*/15 * * * *"]
