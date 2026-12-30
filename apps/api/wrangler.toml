@@ -6,7 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "auto-detailing-crm-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "8bc4d45f-6767-431e-a724-085fa49b4ef9"
 migrations_dir = "migrations"
 
 [[durable_objects.bindings]]
