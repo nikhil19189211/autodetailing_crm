@@ -1,0 +1,16 @@
+[package]
+name = "auto-detailing-crm-desktop"
+version = "0.1.0"
+description = "Apex Detailing CRM Desktop App"
+authors = ["Apex Detailing CRM"]
+edition = "2021"
+
+[lib]
+name = "auto_detailing_crm_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

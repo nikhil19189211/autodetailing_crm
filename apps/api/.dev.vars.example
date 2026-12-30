@@ -1,0 +1,16 @@
+# Copy to .dev.vars for local wrangler dev (never commit .dev.vars)
+APP_ENV=development
+PUBLIC_APP_URL=http://localhost:5173
+
+# Optional $0 Free-Tier Email (choose Resend OR Brevo; leaves dev_log if blank)
+# RESEND_API_KEY=re_...
+# BREVO_API_KEY=xkeysib-...
+# EMAIL_FROM=Apex Detailing <hello@yourdomain.com>
+
+# Optional $0 Telegram Instant Owner Alerts
+# TELEGRAM_BOT_TOKEN=123456:ABC...
+
+# Optional $0 Supabase Storage (1 GB free, no card; falls back to D1 media_uploads if blank)
+# SUPABASE_URL=https://your-project.supabase.co
+# SUPABASE_SERVICE_KEY=eyJ...
+# SUPABASE_BUCKET=crm-photos

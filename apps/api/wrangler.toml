@@ -1,0 +1,26 @@
+name = "auto-detailing-crm-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-18"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "auto-detailing-crm-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[durable_objects.bindings]]
+name = "SYNC_ROOM"
+class_name = "ShopSyncRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ShopSyncRoom"]
+
+[vars]
+APP_ENV = "development"
+PUBLIC_APP_URL = "http://localhost:5173"
+ALLOWED_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173,capacitor://localhost,http://localhost,tauri://localhost,http://tauri.localhost"
+
+[triggers]
+crons = ["*/15 * * * *"]

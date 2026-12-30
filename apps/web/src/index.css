@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-dark: #0f172a;
+  --accent-primary: #f59e0b;
+}
+
+/* Minimum 48px primary touch targets for shop-floor mobile & tablet ergonomics */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

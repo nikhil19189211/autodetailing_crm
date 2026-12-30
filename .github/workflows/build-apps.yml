@@ -1,0 +1,72 @@
+name: Build Multi-Platform Apps ($0 Free Runners)
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: "Production Cloudflare Worker API URL (e.g. https://api.yourdomain.com)"
+        required: true
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install & Build Shared Frontend (Bearer Auth Mode)
+        env:
+          VITE_API_URL: ${{ github.event.inputs.api_url }}
+          VITE_AUTH_MODE: bearer
+        run: |
+          npm install
+          npm run build
+      - name: Package Android APK via Capacitor
+        working-directory: apps/mobile
+        run: |
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          npx cap add android || true
+          npx cap sync android
+          cd android && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detailing-crm-android-apk
+          path: apps/mobile/android/app/build/outputs/apk/debug/*.apk
+
+  build-desktop-tauri:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ubuntu-22.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Linux Tauri Dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - name: Install & Build Shared Frontend (Bearer Auth Mode)
+        env:
+          VITE_API_URL: ${{ github.event.inputs.api_url }}
+          VITE_AUTH_MODE: bearer
+        run: |
+          npm install
+          npm run build
+      - name: Generate Tauri Desktop Icons
+        working-directory: apps/desktop
+        run: |
+          npm install --no-save @tauri-apps/cli
+          npx tauri icon ../web/public/icon-512.svg
+      - uses: tauri-apps/tauri-action@v0
+        with:
+          projectPath: apps/desktop
